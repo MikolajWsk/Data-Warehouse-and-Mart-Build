@@ -1,15 +1,20 @@
-CREATE OR REPLACE TABLE company_dim (
+DROP TABLE IF EXISTS skills_job_dim;
+DROP TABLE IF EXISTS job_postings_fact;
+DROP TABLE IF EXISTS skills_dim;
+DROP TABLE IF EXISTS company_dim;
+
+CREATE TABLE company_dim (
     company_id INT PRIMARY KEY,
     name VARCHAR
 );
 
-CREATE OR REPLACE TABLE skills_dim (
+CREATE TABLE skills_dim (
     skill_id INT PRIMARY KEY,
     name VARCHAR,
     type VARCHAR
 );
 
-CREATE OR REPLACE TABLE job_postings_fact (
+CREATE TABLE job_postings_fact (
     job_id INT PRIMARY KEY,
     company_id INT,
     job_title VARCHAR,
@@ -29,7 +34,7 @@ CREATE OR REPLACE TABLE job_postings_fact (
     FOREIGN KEY (company_id) REFERENCES company_dim(company_id)
 );
 
-CREATE OR REPLACE TABLE skills_job_dim (
+CREATE TABLE skills_job_dim (
     job_id INT,
     skill_id INT,
     PRIMARY KEY (job_id, skill_id),

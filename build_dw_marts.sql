@@ -1,4 +1,5 @@
--- To build run 'duckdb dw_marts.duckdb -c ".read build_dw_marts.sql"'
+-- To build locally run 'duckdb dw_marts.duckdb -c ".read build_dw_marts.sql"'
+-- To build on Mother Duck run 'duckdb md:dw_marts -c ".read build_dw_marts.sql"'
 
 .read 01_create_tables_dw.sql
 

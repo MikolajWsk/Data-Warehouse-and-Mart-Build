@@ -30,6 +30,3 @@ target/
 .idea/
 .vscode/
 __pycache__/
-
-# Other files
-Images/
